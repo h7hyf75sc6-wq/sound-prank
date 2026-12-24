@@ -9,5 +9,5 @@ button{width:75vw;height:75vw;max-width:320px;max-height:320px;border-radius:50%
 <h1>Нажми получишь робуксы</h1>
 <audio id="a" src="sound.mp3.mp3"></audio>
 <audio id="b" src="Будильник.mp3.mp3"></audio>
-<button onclick="document.getElementById('a').play();document.getElementById('b').play()">🤡</button>
+<button onclick="let a=document.getElementById('a'),b=document.getElementById('b');a.play();a.onended=()=>b.play()">🤡</button>
 </body></html>
