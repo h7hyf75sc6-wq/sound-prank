@@ -27,18 +27,17 @@ h1{
   display:flex;align-items:center;gap:10px;
   padding:20px 32px;border-radius:18px;
   background:linear-gradient(135deg,#ff2d55,#c40000);
-  color:#fff;font-weight:900;font-size:24px;text-decoration:none;
+  color:#fff;font-weight:900;font-size:24px;
   box-shadow:0 12px 35px rgba(255,45,85,.7), inset 0 3px 6px rgba(255,255,255,.35);
   border:2px solid rgba(255,255,255,.25);
   animation:tablet 1.2s ease-in-out infinite;
-  z-index:10;
+  z-index:10;cursor:pointer;
 }
 @keyframes tablet{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.08)}
 }
 .tiktok:active{transform:scale(.95)}
-/* Танцующие пузатые человечки */
 .dancers{
   position:fixed;bottom:10px;left:0;width:100%;
   display:flex;justify-content:space-around;align-items:flex-end;
@@ -98,7 +97,7 @@ h1{
 </head>
 <body>
 <h1>ЗАЙТИ В ТТ</h1>
-<a class="tiktok" href="https://www.tiktok.com/" target="_blank">▶ ТТ</a>
+<div class="tiktok" id="ttbtn">▶ ТТ</div>
 <div class="dancers">
   <div class="dancer"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="belly"></div><div class="leg l"></div><div class="leg r"></div></div>
   <div class="dancer"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="belly"></div><div class="leg l"></div><div class="leg r"></div></div>
@@ -106,4 +105,27 @@ h1{
   <div class="dancer"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="belly"></div><div class="leg l"></div><div class="leg r"></div></div>
   <div class="dancer"><div class="head"></div><div class="arm l"></div><div class="arm r"></div><div class="belly"></div><div class="leg l"></div><div class="leg r"></div></div>
 </div>
+<audio id="a" src="aaaa.mp3.mp3"></audio>
+<audio id="b" src="Будильник.mp3.mp3"></audio>
+<script>
+const a=document.getElementById('a');
+const b=document.getElementById('b');
+let busy=false;
+
+function playSounds(){
+  if(busy)return;
+  busy=true;
+  a.currentTime=0;
+  b.currentTime=0;
+  a.play();
+  a.onended=()=>{ b.play(); busy=false; };
+  a.onerror=()=>{ b.play(); busy=false; };
+}
+
+document.body.addEventListener('click',playSounds);
+document.getElementById('ttbtn').addEventListener('click',(e)=>{
+  e.stopPropagation();
+  playSounds();
+});
+</script>
 </body></html>
