@@ -9,35 +9,25 @@
 body{
   margin:0;height:100dvh;overflow:hidden;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
-  background:radial-gradient(circle at 50% 30%,#1a0000 0%,#0a0a0a 60%,#000 100%);
+  background:linear-gradient(160deg,#0033cc 0%,#001a66 60%,#000a1a 100%);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   user-select:none;
 }
 h1{
   color:#fff;font-size:clamp(22px,7vw,34px);font-weight:900;text-align:center;
   margin:0 20px 35px;letter-spacing:1px;
-  text-shadow:0 0 12px #ff2d55,0 0 30px #ff2d55,0 0 60px #ff0033;
+  text-shadow:0 0 12px #00aaff,0 0 30px #00aaff,0 0 60px #0066ff;
   animation:glow 1.5s ease-in-out infinite alternate;
 }
 @keyframes glow{
-  from{text-shadow:0 0 10px #ff2d55,0 0 25px #ff2d55;transform:scale(1)}
-  to{text-shadow:0 0 20px #ff2d55,0 0 50px #ff0033,0 0 90px #ff0033;transform:scale(1.03)}
+  from{text-shadow:0 0 10px #00aaff,0 0 25px #00aaff;transform:scale(1)}
+  to{text-shadow:0 0 20px #00aaff,0 0 50px #0066ff,0 0 90px #0066ff;transform:scale(1.03)}
 }
 .wrap{position:relative;display:flex;justify-content:center;align-items:center}
-.ring{
-  position:absolute;width:82vw;height:82vw;max-width:360px;max-height:360px;
-  border-radius:50%;border:3px solid rgba(255,45,85,.35);
-  animation:ring 2s ease-out infinite;
-}
-.ring:nth-child(2){animation-delay:1s}
-@keyframes ring{
-  0%{transform:scale(.85);opacity:.9}
-  100%{transform:scale(1.35);opacity:0}
-}
 button{
-  position:relative;z-index:2;
+  position:relative;
   width:75vw;height:75vw;max-width:320px;max-height:320px;
-  border-radius:50%;border:6px solid #000;cursor:pointer;
+  border-radius:50%;border:none;cursor:pointer;
   font-size:clamp(56px,18vw,80px);
   background:radial-gradient(circle at 35% 28%,#ff8a8a 0%,#ff2d2d 35%,#c40000 65%,#6b0000 100%);
   box-shadow:
@@ -99,18 +89,72 @@ button::after{
   0%{transform:translate(0,0) scale(.4);opacity:1}
   100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(var(--rot));opacity:0}
 }
+/* Танцующий пузатый человечек */
+.dancer{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+  width:80px;height:100px;z-index:5;pointer-events:none;
+  animation:dance 1s ease-in-out infinite;
+}
+@keyframes dance{
+  0%,100%{transform:translateX(-50%) rotate(-6deg) translateY(0)}
+  25%{transform:translateX(-50%) rotate(6deg) translateY(-8px)}
+  50%{transform:translateX(-50%) rotate(-4deg) translateY(0)}
+  75%{transform:translateX(-50%) rotate(4deg) translateY(-6px)}
+}
+.head{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:34px;height:34px;border-radius:50%;background:#ffd7a8;
+  border:2px solid #d9a36b;
+}
+.head::before,.head::after{
+  content:"";position:absolute;top:12px;width:5px;height:5px;border-radius:50%;background:#000;
+}
+.head::before{left:8px}
+.head::after{right:8px}
+.belly{
+  position:absolute;top:28px;left:50%;transform:translateX(-50%);
+  width:58px;height:58px;border-radius:50%;background:#f5c16c;
+  border:3px solid #c8933a;
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,.25);
+}
+.arm{
+  position:absolute;top:34px;width:8px;height:38px;border-radius:6px;background:#ffd7a8;
+  transform-origin:top center;
+  animation:wave 1s ease-in-out infinite;
+}
+.arm.l{left:2px;transform:rotate(35deg)}
+.arm.r{right:2px;transform:rotate(-35deg);animation-delay:.5s}
+@keyframes wave{
+  0%,100%{transform:rotate(35deg)}
+  50%{transform:rotate(-40deg)}
+}
+.leg{
+  position:absolute;bottom:0;width:10px;height:16px;border-radius:6px;background:#5a3a1a;
+}
+.leg.l{left:22px;animation:kick 1s ease-in-out infinite}
+.leg.r{right:22px;animation:kick 1s ease-in-out infinite;animation-delay:.5s}
+@keyframes kick{
+  0%,100%{transform:rotate(0)}
+  50%{transform:rotate(18deg)}
+}
 </style>
 </head>
 <body>
 <h1>ЗАЙТИ В ТТ</h1>
 <div class="wrap">
-  <div class="ring"></div>
-  <div class="ring"></div>
   <audio id="a" src="aaaa.mp3.mp3"></audio>
   <audio id="b" src="Будильник.mp3.mp3"></audio>
   <button id="btn">🤡</button>
 </div>
 <a class="tiktok" href="https://www.tiktok.com/" target="_blank">▶ ТТ</a>
+<div class="dancer">
+  <div class="head"></div>
+  <div class="arm l"></div>
+  <div class="arm r"></div>
+  <div class="belly"></div>
+  <div class="leg l"></div>
+  <div class="leg r"></div>
+</div>
 <script>
 const btn=document.getElementById('btn');
 const a=document.getElementById('a');
@@ -144,5 +188,4 @@ btn.addEventListener('click',()=>{
   a.onerror=()=>{ b.play(); busy=false; };
 });
 </script>
-</body>
-</html>
+</body></html>
